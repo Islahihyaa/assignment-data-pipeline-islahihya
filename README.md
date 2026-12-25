@@ -1,5 +1,77 @@
 # Data Preparation & Pipeline Project
 
+Pipeline Python yang mengolah dataset otomotif mentah menjadi dataset siap pakai untuk analisis atau pemodelan, dalam satu kali eksekusi.
+
+## Dataset
+
+Setiap baris mewakili satu mobil. Kolomnya mencakup merek, bentuk bodi, ukuran, spesifikasi mesin, konsumsi bahan bakar, dan harga.
+
+**Sumber:** `Dataset_Sesi_3.zip` dari mentor AI Engineering Bootcamp, ReWork. File yang diproses adalah `automobileEDA_dirty_training.csv`.
+
+## Struktur Folder
+
+```
+data-pipeline-assignment/
+├── data/
+│   ├── raw/
+│   │   └── automobileEDA_dirty_training.csv    dataset mentah, tidak pernah diubah
+│   └── processed/
+│       └── automobileEDA_processed.csv         hasil pipeline
+├── src/
+│   └── pipeline.py                             seluruh proses ETL
+├── documentation/
+│   └── data-flow-diagram.png                   diagram alur data
+├── .gitignore
+├── README.md
+└── requirements.txt
+```
+
+## Cara Menjalankan
+
+Jalankan semua perintah dari folder project. Project ini diuji dengan Python 3.15, Pandas 3.1, dan NumPy 2.5.
+
+1. Buat dan aktifkan virtual environment.
+
+   Windows (PowerShell):
+
+   ```powershell
+   python -m venv .venv
+   .\.venv\Scripts\Activate.ps1
+   ```
+
+   macOS atau Linux:
+
+   ```bash
+   python3 -m venv .venv
+   source .venv/bin/activate
+   ```
+
+2. Instal dependency.
+
+   ```bash
+   python -m pip install -r requirements.txt
+   ```
+
+3. Jalankan pipeline.
+
+   ```bash
+   python src/pipeline.py
+   ```
+
+Terminal menampilkan hasil pemeriksaan, cleaning, dan transformasi. Processed dataset tersimpan di `data/processed/automobileEDA_processed.csv`, dan dibuat ulang setiap kali pipeline dijalankan.
+
+## Alur ETL
+
+![Diagram alur data dari raw dataset sampai processed dataset](documentation/data-flow-diagram.png)
+
+| Tahap | Function | Proses |
+|---|---|---|
+| Extract | `load_data()` | Membaca CSV dari `data/raw/` |
+| Transform | `inspect_data()` | Menampilkan kondisi awal data tanpa mengubahnya |
+| Transform | `clean_data()` | Merapikan teks dan tanggal, menghapus duplikat, menangani missing values |
+| Transform | `transform_data()` | Min-Max Scaling dan encoding |
+| Load | `save_data()` | Menyimpan hasil ke `data/processed/` |
+
 ## Kondisi Awal Dataset
 
 Input: `data/raw/automobileEDA_dirty_training.csv`, berisi 205 baris dan 30 kolom.
